@@ -1,722 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProPill - AI-Powered Medication Management</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        nav ul {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-            padding: 20px 0;
-        }
-
-        nav ul li {
-            margin: 0 30px;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 10px 20px;
-            border-radius: 25px;
-        }
-
-        nav ul li a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 150px 20px 100px;
-            text-align: center;
-            position: relative;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .hero .tagline {
-            font-size: 24px;
-            margin-bottom: 40px;
-            animation: fadeInUp 1s ease;
-        }
-
-        .app-screens {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 50px;
-            animation: fadeInUp 1.2s ease;
-            align-items: stretch;
-        }
-
-        .screen-placeholder {
-            width: 300px;
-            height: 600px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 30px;
-            border: 3px solid rgba(255,255,255,0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            color: rgba(255,255,255,0.9);
-            font-size: 14px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease;
-            padding: 20px;
-            position: relative;
-        }
-
-        .screen-placeholder:hover {
-            transform: translateY(-10px);
-        }
-
-        .screen-placeholder img {
-            width: 260px;
-            height: 480px;
-            object-fit: contain;
-            border-radius: 20px;
-            margin-bottom: 15px;
-        }
-
-        .screen-info {
-            text-align: center;
-            padding: 10px 20px;
-            margin-top: auto;
-        }
-
-        /* Problem Section */
-        .problem-section {
-            padding: 80px 20px;
-            background: #f8f9fa;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 36px;
-            color: #667eea;
-            margin-bottom: 50px;
-        }
-
-        .problem-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        .problem-card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .problem-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .problem-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-        }
-
-        .stat-highlight {
-            font-size: 48px;
-            color: #764ba2;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 80px 20px;
-            background: white;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-top: 50px;
-        }
-
-        .feature-card {
-            text-align: center;
-            padding: 30px;
-            border-radius: 15px;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
-        }
-
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 36px;
-        }
-
-        /* Technology Section */
-        .technology {
-            padding: 80px 20px;
-            background: #f8f9fa;
-        }
-
-        .tech-stack {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 50px;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .tech-item {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tech-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .tech-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 40px rgba(102,126,234,0.25);
-        }
-
-        .tech-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
-            border-radius: 15px;
-            color: #667eea;
-        }
-
-        .tech-name {
-            font-weight: 600;
-            font-size: 18px;
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .tech-description {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.4;
-        }
-
-        @media (max-width: 768px) {
-            .tech-stack {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* AI Routes Section */
-        .ai-routes {
-            padding: 80px 20px;
-            background: white;
-        }
-
-        .route-container {
-            background: linear-gradient(135deg, rgba(102,126,234,0.05) 0%, rgba(118,75,162,0.05) 100%);
-            padding: 40px;
-            border-radius: 20px;
-            margin-bottom: 40px;
-        }
-
-        .route-title {
-            font-size: 24px;
-            color: #667eea;
-            margin-bottom: 30px;
-            font-weight: bold;
-        }
-
-        .process-flow {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .process-step {
-            flex: 1;
-            min-width: 150px;
-            text-align: center;
-            position: relative;
-        }
-
-        .step-icon {
-            width: 100px;
-            height: 100px;
-            background: white;
-            border: 3px solid #667eea;
-            border-radius: 20px;
-            margin: 0 auto 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            color: #667eea;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .arrow {
-            position: absolute;
-            top: 50px;
-            right: -30px;
-            width: 40px;
-            height: 2px;
-            background: #667eea;
-        }
-
-        .arrow::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: -4px;
-            width: 0;
-            height: 0;
-            border-left: 8px solid #667eea;
-            border-top: 5px solid transparent;
-            border-bottom: 5px solid transparent;
-        }
-
-        .process-step:last-child .arrow {
-            display: none;
-        }
-
-        /* Benefits Section */
-        .benefits {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .benefits .section-title {
-            color: white;
-        }
-
-        .benefit-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .benefit-item {
-            background: rgba(255,255,255,0.1);
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .benefit-number {
-            font-size: 36px;
-            font-weight: bold;
-            margin-right: 30px;
-            color: rgba(255,255,255,0.9);
-        }
-
-        /* Footer */
-        footer {
-            background: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 32px;
-            }
-            
-            .app-screens {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .process-flow {
-                flex-direction: column;
-            }
-            
-            .arrow {
-                transform: rotate(90deg);
-                right: 50%;
-                top: auto;
-                bottom: -30px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProPill - AI-Powered Medication Management</title>
+  <meta name="description" content="AI-Powered Medication Management at Your Fingertips">
+  <meta name="theme-color" content="#f3f5fa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-30 32 32)'%3E%3Crect x='6' y='20' width='52' height='24' rx='12' fill='%232a4bb0'/%3E%3Cpath d='M32 20h14a12 12 0 0 1 0 24H32z' fill='%23f3a93c'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#features">Features</a></li>
-            <li><a href="#technology">Technology</a></li>
-            <li><a href="#ai-routes">AI Routes</a></li>
-            <li><a href="#benefits">Benefits</a></li>
-        </ul>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="ProPill home">Pro<span class="capsule" aria-hidden="true"><span></span><span></span></span>Pill</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg class="i i-open" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="i i-close" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page"><span class="nav-active-bg" aria-hidden="true"></span><span>Home</span></a></li><li><a href="features.html"><span>Features</span></a></li><li><a href="technology.html"><span>Technology</span></a></li><li><a href="ai-routes.html"><span>AI Routes</span></a></li><li><a href="benefits.html"><span>Benefits</span></a></li>
+    </ul>
+  </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <h1>ProPill</h1>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="wordmark" aria-label="ProPill">
+          <span class="word"><span>Pro</span></span><span class="capsule" aria-hidden="true"><span></span><span></span></span><span class="word"><span>Pill</span></span>
+        </h1>
         <p class="tagline">AI-Powered Medication Management at Your Fingertips</p>
-        <p style="font-size: 20px; margin-bottom: 40px;">📸 Snap a Photo, Let AI Manage Your Medications!</p>
-        
-        <div class="app-screens">
-            <div class="screen-placeholder">
-                <img src="https://raw.githubusercontent.com/yiejun/propill/main/propill_left.png" alt="AI Camera Screen">
-                <div class="screen-info">
-                    <p>📷 AI Camera</p>
-                    <p style="font-size: 12px; margin-top: 10px;">Medication Recognition</p>
-                </div>
-            </div>
-            <div class="screen-placeholder">
-                <img src="https://raw.githubusercontent.com/yiejun/propill/main/propill_middle.png" alt="ChatGPT Integration Screen">
-                <div class="screen-info">
-                    <p>💬 Generative AI Integration</p>
-                    <p style="font-size: 12px; margin-top: 10px;">Instant Drug Information</p>
-                </div>
-            </div>
-            <div class="screen-placeholder">
-                <img src="https://raw.githubusercontent.com/yiejun/propill/main/rightttttt.png" alt="Schedule Management Screen">
-                <div class="screen-info">
-                    <p>📅 Schedule Management</p>
-                    <p style="font-size: 12px; margin-top: 10px;">Medication Diary</p>
-                </div>
-            </div>
+        <p class="hero-sub"><span class="badge"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg></span>Snap a Photo, Let AI Manage Your Medications!</p>
+
+        <div class="phones">
+          <figure class="phone">
+            <div class="phone-scroll"><div class="phone-tilt">
+              <img src="assets/img/screen-camera.webp" alt="AI Camera Screen" width="640" height="1381">
+            </div></div>
+            <figcaption><strong><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>AI Camera</strong><small>Medication Recognition</small></figcaption>
+          </figure>
+          <figure class="phone">
+            <div class="phone-scroll"><div class="phone-tilt">
+              <img src="assets/img/screen-chat.webp" alt="ChatGPT Integration Screen" width="640" height="1381" fetchpriority="high">
+            </div></div>
+            <figcaption><strong><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Generative AI Integration</strong><small>Instant Drug Information</small></figcaption>
+          </figure>
+          <figure class="phone">
+            <div class="phone-scroll"><div class="phone-tilt">
+              <img src="assets/img/screen-schedule.webp" alt="Schedule Management Screen" width="640" height="1381">
+            </div></div>
+            <figcaption><strong><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="M8 14h.01" /><path d="M12 14h.01" /><path d="M16 14h.01" /><path d="M8 18h.01" /><path d="M12 18h.01" /><path d="M16 18h.01" /></svg>Schedule Management</strong><small>Medication Diary</small></figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    <!-- Problem Section -->
-    <section class="problem-section">
-        <div class="container">
-            <h2 class="section-title">Why ProPill?</h2>
-            <div class="problem-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">⚠️</div>
-                    <h3>Medication Misuse Crisis</h3>
-                    <div class="stat-highlight">20%</div>
-                    <p>of the general population doesn't know what medications they're taking</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">🔄</div>
-                    <h3>Irregular Medication Intake</h3>
-                    <p>Missing doses reduces treatment effectiveness and can worsen conditions</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">❓</div>
-                    <h3>Prescription Confusion</h3>
-                    <p>Medical terminology on prescriptions is difficult for patients to understand</p>
-                </div>
-            </div>
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="why-head">
+          <h2 class="section-title reveal" id="why-title">Why ProPill?</h2>
         </div>
+        <div class="why-grid">
+          <article class="problem problem--feature reveal">
+            <div class="problem-icon"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg></div>
+            <h3>Medication Misuse Crisis</h3>
+            <div class="stat">
+              <div class="stat-highlight">20%</div>
+              <div class="pill-grid" role="img" aria-label="Two out of ten capsules highlighted"><span class="capsule" style="--n:0"><span></span><span></span></span><span class="capsule" style="--n:1"><span></span><span></span></span><span class="capsule" style="--n:2"><span></span><span></span></span><span class="capsule is-unknown" style="--n:3"><span></span><span></span></span><span class="capsule" style="--n:4"><span></span><span></span></span><span class="capsule" style="--n:5"><span></span><span></span></span><span class="capsule" style="--n:6"><span></span><span></span></span><span class="capsule is-unknown" style="--n:7"><span></span><span></span></span><span class="capsule" style="--n:8"><span></span><span></span></span><span class="capsule" style="--n:9"><span></span><span></span></span></div>
+            </div>
+            <p style="margin-top:18px">of the general population doesn't know what medications they're taking</p>
+          </article>
+          <article class="problem reveal" style="--d:120ms">
+            <div class="problem-icon"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg></div>
+            <h3>Irregular Medication Intake</h3>
+            <p>Missing doses reduces treatment effectiveness and can worsen conditions</p>
+          </article>
+          <article class="problem reveal" style="--d:220ms">
+            <div class="problem-icon"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg></div>
+            <h3>Prescription Confusion</h3>
+            <p>Medical terminology on prescriptions is difficult for patients to understand</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <h2 class="section-title">Revolutionary 4-in-1 AI System</h2>
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📅</div>
-                    <h3>Smart Schedule Management</h3>
-                    <p>Never miss a dose with intelligent reminders and tracking</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🤖</div>
-                    <h3>AI Drug Recognition</h3>
-                    <p>Instantly identify medications with advanced machine learning</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📄</div>
-                    <h3>Prescription Scanner</h3>
-                    <p>Auto-scan and interpret prescription documents with OCR</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <h3>GPT-3.5 Drug Information</h3>
-                    <p>Get comprehensive drug information and interactions instantly</p>
-                </div>
-            </div>
-        </div>
+    <section class="next">
+      <div class="wrap">
+        <a class="next-link reveal" href="features.html">
+          <span>
+            <span class="next-kicker">Next: Features</span>
+            <span class="next-title" style="view-transition-name: title-features">Revolutionary <span class="nowrap">4-in-1</span> AI System</span>
+          </span>
+          <span class="next-arrow" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></span>
+        </a>
+      </div>
     </section>
+  </main>
 
-    <!-- Technology Section -->
-    <section id="technology" class="technology">
-        <div class="container">
-            <h2 class="section-title">Powered by Cutting-Edge Technology</h2>
-            <div class="tech-stack">
-                <div class="tech-item">
-                    <div class="tech-icon">🤖</div>
-                    <div class="tech-name">Android Studio</div>
-                    <div class="tech-description">Native mobile app development platform</div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">🧠</div>
-                    <div class="tech-name">OpenAI GPT-3.5</div>
-                    <div class="tech-description">Advanced language model for drug information</div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">📚</div>
-                    <div class="tech-name">Teachable Machine</div>
-                    <div class="tech-description">Google's ML platform for image recognition</div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">📝</div>
-                    <div class="tech-name">Naver CLOVA OCR</div>
-                    <div class="tech-description">Optical character recognition for prescriptions</div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">☁️</div>
-                    <div class="tech-name">Firebase</div>
-                    <div class="tech-description">Real-time database and authentication</div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-icon">🔊</div>
-                    <div class="tech-name">Text-to-Speech</div>
-                    <div class="tech-description">Accessibility features for visually impaired users</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Routes Section -->
-    <section id="ai-routes" class="ai-routes">
-        <div class="container">
-            <h2 class="section-title">Intelligent AI Processing Routes</h2>
-            
-            <!-- Route 1 -->
-            <div class="route-container">
-                <div class="route-title">AI Route 1: Drug Recognition & Information</div>
-                <div class="process-flow">
-                    <div class="process-step">
-                        <div class="step-icon">📸</div>
-                        <h4>Camera</h4>
-                        <p>Take medication photo</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">🧠</div>
-                        <h4>Image AI</h4>
-                        <p>Machine learning identifies drug</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">💬</div>
-                        <h4>ChatGPT</h4>
-                        <p>Provides drug information</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">💾</div>
-                        <h4>Storage</h4>
-                        <p>Save to medication diary</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Route 2 -->
-            <div class="route-container">
-                <div class="route-title">AI Route 2: Prescription Analysis</div>
-                <div class="process-flow">
-                    <div class="process-step">
-                        <div class="step-icon">📋</div>
-                        <h4>Prescription</h4>
-                        <p>Scan prescription document</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">🔍</div>
-                        <h4>OCR</h4>
-                        <p>Extract text from image</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">🤖</div>
-                        <h4>ChatGPT</h4>
-                        <p>Explain medical terms</p>
-                        <div class="arrow"></div>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-icon">📝</div>
-                        <h4>Results</h4>
-                        <p>Clear prescription understanding</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section id="benefits" class="benefits">
-        <div class="container">
-            <h2 class="section-title">Key Benefits</h2>
-            <div class="benefit-list">
-                <div class="benefit-item">
-                    <span class="benefit-number">01</span>
-                    <div>
-                        <h3>Revolutionary AI System</h3>
-                        <p>First-of-its-kind object recognition evaluation system for medications</p>
-                    </div>
-                </div>
-                <div class="benefit-item">
-                    <span class="benefit-number">02</span>
-                    <div>
-                        <h3>Complete Medication Management</h3>
-                        <p>Track inventory, schedules, and get comprehensive drug information</p>
-                    </div>
-                </div>
-                <div class="benefit-item">
-                    <span class="benefit-number">03</span>
-                    <div>
-                        <h3>Prevent Medication Errors</h3>
-                        <p>Reduce misuse and unnecessary duplicate purchases</p>
-                    </div>
-                </div>
-                <div class="benefit-item">
-                    <span class="benefit-number">04</span>
-                    <div>
-                        <h3>Accessibility Features</h3>
-                        <p>Text-to-speech support for visually impaired users</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-copy">
+        <a class="brand" href="index.html">Pro<span class="capsule" aria-hidden="true"><span></span><span></span></span>Pill</a>
         <p>&copy; 2024 ProPill - Manage Medication Safely with AI</p>
-        <p style="margin-top: 10px; opacity: 0.8;">Developed with cutting-edge AI technology for better health outcomes</p>
-    </footer>
+        <p>Developed with cutting-edge AI technology for better health outcomes</p>
+      </div>
+      <ul class="footer-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="features.html">Features</a></li><li><a href="technology.html">Technology</a></li><li><a href="ai-routes.html">AI Routes</a></li><li><a href="benefits.html">Benefits</a></li></ul>
+    </div>
+  </footer>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Add animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
-                }
-            });
-        }, observerOptions);
-
-        // Observe all cards and sections
-        document.querySelectorAll('.problem-card, .feature-card, .tech-item, .route-container, .benefit-item').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+  <script src="assets/main.js" defer></script>
 </body>
 </html>
